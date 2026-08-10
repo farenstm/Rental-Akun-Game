@@ -43,7 +43,7 @@ class User {
             ':password' => $data['password'],
             ':role' => $data['role'] ?? 'user'
         ]);
-        return (int)$db->lastInsertId();
+        return (int)$db->lastInsertId('users_id_seq');
     }
 
     public static function update(int $id, array $data): bool {

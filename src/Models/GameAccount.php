@@ -46,7 +46,7 @@ class GameAccount {
         }
 
         if (!empty($keyword)) {
-            $whereClauses[] = "(ga.nama_game LIKE :kw OR ga.nama_akun LIKE :kw OR ga.kode_unit LIKE :kw OR ga.deskripsi LIKE :kw)";
+            $whereClauses[] = "(ga.nama_game ILIKE :kw OR ga.nama_akun ILIKE :kw OR ga.kode_unit ILIKE :kw OR ga.deskripsi ILIKE :kw)";
             $params[':kw'] = '%' . $keyword . '%';
         }
 
@@ -86,7 +86,7 @@ class GameAccount {
         }
 
         if (!empty($keyword)) {
-            $whereClauses[] = "(ga.nama_game LIKE :kw OR ga.nama_akun LIKE :kw OR ga.kode_unit LIKE :kw OR ga.deskripsi LIKE :kw)";
+            $whereClauses[] = "(ga.nama_game ILIKE :kw OR ga.nama_akun ILIKE :kw OR ga.kode_unit ILIKE :kw OR ga.deskripsi ILIKE :kw)";
             $params[':kw'] = '%' . $keyword . '%';
         }
 
@@ -118,7 +118,7 @@ class GameAccount {
             ':status' => $data['status'] ?? 'available'
         ]);
 
-        $gameAccountId = (int)$db->lastInsertId();
+        $gameAccountId = (int)$db->lastInsertId('game_accounts_id_seq');
         self::syncCategories($gameAccountId, $categoryIds);
         return $gameAccountId;
     }

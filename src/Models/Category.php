@@ -31,7 +31,7 @@ class Category {
             ':nama_kategori' => $data['nama_kategori'],
             ':slug' => $slug
         ]);
-        return (int)$db->lastInsertId();
+        return (int)$db->lastInsertId('categories_id_seq');
     }
 
     public static function update(int $id, array $data): bool {

@@ -10,18 +10,11 @@ class Database {
 
     public static function getInstance(): PDO {
         if (self::$instance === null) {
-            $dbPath = DB_PATH;
-            $dir = dirname($dbPath);
-            if (!is_dir($dir)) {
-                mkdir($dir, 0777, true);
-            }
-
             try {
-                self::$instance = new PDO("sqlite:" . $dbPath);
+                $dsn = "pgsql:host=" . DB_HOST . ";port=" . DB_PORT . ";dbname=" . DB_NAME . ";sslmode=" . DB_SSLMODE;
+                self::$instance = new PDO($dsn, DB_USER, DB_PASS);
                 self::$instance->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                 self::$instance->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-                // Enable foreign keys in SQLite
-                self::$instance->exec("PRAGMA foreign_keys = ON;");
             } catch (PDOException $e) {
                 die("Database Connection Error: " . $e->getMessage());
             }

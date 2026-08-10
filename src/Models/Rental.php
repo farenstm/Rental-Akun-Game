@@ -72,7 +72,7 @@ class Rental {
         }
 
         if (!empty($filters['search'])) {
-            $where[] = "(u.name LIKE :s OR u.email LIKE :s OR ga.kode_unit LIKE :s OR ga.nama_game LIKE :s)";
+            $where[] = "(u.name ILIKE :s OR u.email ILIKE :s OR ga.kode_unit ILIKE :s OR ga.nama_game ILIKE :s)";
             $params[':s'] = '%' . $filters['search'] . '%';
         }
 
@@ -110,7 +110,7 @@ class Rental {
             ':total_harga' => $totalHarga
         ]);
 
-        $rentalId = (int)$db->lastInsertId();
+        $rentalId = (int)$db->lastInsertId('rentals_id_seq');
 
         // Update account status to rented
         GameAccount::updateStatus($data['game_account_id'], 'rented');

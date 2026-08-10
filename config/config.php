@@ -5,7 +5,13 @@
 define('APP_NAME', 'GameRent');
 define('APP_TAGLINE', 'Sistem Rental Akun Game Professional');
 define('BASE_URL', '/');
-define('DB_PATH', __DIR__ . '/../database/database.sqlite');
+// PostgreSQL Neon DB Configurations
+define('DB_HOST', 'ep-royal-flower-afrnhahm-pooler.c-2.us-west-2.aws.neon.tech');
+define('DB_PORT', 5432);
+define('DB_NAME', 'neondb');
+define('DB_USER', 'neondb_owner');
+define('DB_PASS', 'npg_KU6qTaZegXd4');
+define('DB_SSLMODE', 'require');
 
 // Rental Rule Configurations
 define('MAX_ACTIVE_RENTALS', 2);
