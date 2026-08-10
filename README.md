@@ -1,16 +1,16 @@
 # GameRent — Sistem Rental Akun Game
 
 ## 1. Nama Kelompok
-Kelompok 1 — Pemrograman Web & Sistem Informasi
+Kelompok Game
 
 ## 2. Nama Team
 Team Alpha GameRent:
-- Lead Developer: Fullstack Engineer
-- Backend & Database Architect: System Engineer
-- UI/UX & Frontend Designer: Creative Designer
+- Muhammad Gaussa Rabill Saputra
+- Jec Faren Situmorang
+- Naufal Rafi Pratama
 
 ## 3. Nama Project
-GameRent — Sistem Rental Akun Game
+Rental Akun Game
 
 ## 4. Deskripsi Project
 **GameRent** adalah platform berbasis web yang dirancang khusus untuk mengelola sistem penyewaan (*rental*) akun game antar penyedia (Admin) dan anggota (*User/Member*). Website ini memberikan solusi efisien, terstruktur, aman, dan mudah digunakan dalam penyewaan berbagai jenis akun game (seperti Mobile Legends, Free Fire, Valorant, GTA V, PUBG Mobile, Genshin Impact, dll).
@@ -85,30 +85,6 @@ Berikut adalah skema relasi database (ER Diagram) Sistem Rental Akun Game:
 *File gambar tersimpan di:* `docs/database-schema.png`
 
 ---
-
-## 7. Demo Website
-
-## Screen Recording Demo
-
-[Klik untuk melihat demo website](docs/demo/demo-info.md)
-
-*Catatan: Dokumentasi dan rekaman layar demo disimpan pada folder `docs/demo/`.*
-
----
-
-## 8. Panduan Menjalankan Project
-
-1. Pastikan **PHP 8.0+** sudah terinstall.
-2. Jalankan migrasi dan seeder database SQLite:
-   ```bash
-   php database/migrate.php
-   php database/seed.php
-   ```
-3. Jalankan web server lokal PHP:
-   ```bash
-   php -S localhost:8000 -t public
-   ```
-4. Buka browser dan akses: `http://localhost:8000`
 
 ### Akun Testing Demo:
 - **Admin**: `admin@example.com` | Password: `password`
