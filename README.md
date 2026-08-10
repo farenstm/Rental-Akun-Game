@@ -4,7 +4,6 @@
 Kelompok Game
 
 ## 2. Nama Team
-Team Alpha GameRent:
 - Muhammad Gaussa Rabill Saputra
 - Jec Faren Situmorang
 - Naufal Rafi Pratama
