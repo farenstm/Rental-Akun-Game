@@ -20,14 +20,6 @@ Sistem ini menerapkan batasan rental maksimal **2 akun aktif secara bersamaan** 
 
 ## 5. List Fitur
 
-### 🔐 Authentication & Keamanan
-- **Authentication System**: Mandatory login sebelum mengakses fitur utama.
-- **Password Hashing**: Menggunakan `password_hash()` BCRYPT.
-- **CSRF Protection**: Token anti-CSRF pada seluruh formulir transaksi.
-- **SQL Injection Prevention**: Menggunakan Prepared Statements PDO secara menyeluruh.
-- **XSS Escaping**: Sanitasi `htmlspecialchars()` pada seluruh output HTML.
-- **Role-Based Access Control**: Middleware otorisasi memisahkan hak akses Admin dan User.
-
 ### 👤 Profile User (1:1 Relation)
 - Setiap user memiliki tepat 1 profile (`user_id`, `full_name`, `phone`, `address`, `avatar`).
 - User dapat melihat dan mengedit profil pribadi miliknya sendiri.
